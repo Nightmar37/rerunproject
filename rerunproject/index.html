@@ -1,0 +1,1216 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f8faf0">
+  <meta name="description" content="RE:RUN ONE: sepatu lari berkelanjutan dengan material terlacak, layanan perbaikan, dan dampak sosial terbuka.">
+  <title>Ortuseight RE:RUN ONE — Radical Transparency</title>
+  <style>
+
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+h1, h2, h3, p, figure, dl, dd { margin: 0; }
+ul, ol { margin: 0; padding: 0; list-style: none; }
+button, input, textarea, select { font: inherit; }
+button { border: 0; }
+img { display: block; max-width: 100%; }
+
+
+:root {
+  color: #191d17;
+  background: #f8faf0;
+  font-family: "DM Sans", "Segoe UI", Arial, sans-serif;
+  font-synthesis: none;
+  --ink: #191d17;
+  --muted: #43483f;
+  --green: #17330e;
+  --olive: #4c6700;
+  --lime: #c8f16c;
+  --paper: #f8faf0;
+  --soft: #f3f5eb;
+  --line: #c3c8bc;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    min-width: 320px;
+    min-height: 100vh;
+    background: var(--paper);
+  }
+
+  button,
+  a {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  button {
+    cursor: pointer;
+  }
+}
+
+.site-shell {
+  min-height: 100dvh;
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.topbar {
+  position: sticky;
+  z-index: 20;
+  top: 0;
+  border-bottom: 1px solid var(--line);
+  background: rgb(248 250 240 / 94%);
+  backdrop-filter: blur(12px);
+}
+
+.nav-wrap,
+main,
+footer {
+  width: min(100%, 1152px);
+  margin-inline: auto;
+}
+
+.nav-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 32px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.brand strong {
+  font-family: "DM Sans", "Segoe UI", Arial, sans-serif;
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: -0.4px;
+  font-variation-settings: "opsz" 14;
+}
+
+.brand span {
+  color: var(--muted);
+}
+
+.brand em,
+.mono-label,
+.eyebrow,
+.mono-text,
+.metrics strong,
+.material-selectors span,
+.cost-list strong,
+.step-number,
+footer > span {
+  font-family: "DM Mono", "SFMono-Regular", Consolas, monospace;
+  font-style: normal;
+  font-weight: 500;
+}
+
+.brand em,
+.mono-label,
+.eyebrow {
+  font-size: 12px;
+  letter-spacing: 0.2px;
+}
+
+nav {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+nav a,
+.repair-link,
+.button,
+.tabs button {
+  font-family: "DM Sans", "Segoe UI", Arial, sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.1px;
+  font-variation-settings: "opsz" 14;
+}
+
+nav a {
+  color: var(--muted);
+  text-decoration: none;
+  transition: color 160ms ease;
+}
+
+nav a:hover {
+  color: var(--green);
+}
+
+.repair-link {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  border-radius: 9999px;
+  color: white;
+  background: var(--green);
+  text-decoration: none;
+}
+
+.repair-link img {
+  flex: 0 0 16px;
+}
+
+main {
+  display: flex;
+  flex-direction: column;
+  gap: 64px;
+  padding: 32px 32px 96px;
+}
+
+.hero {
+  display: grid;
+  min-height: 571px;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 32px;
+  align-items: center;
+}
+
+.hero-copy {
+  display: flex;
+  grid-column: span 6;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 24px;
+}
+
+.kicker-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.status {
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  padding: 4px 12px;
+  border-radius: 9999px;
+  color: #516e00;
+  background: var(--lime);
+  font-family: "DM Sans", "Segoe UI", Arial, sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.2px;
+  font-variation-settings: "opsz" 14;
+}
+
+.mono-label {
+  color: var(--muted);
+}
+
+h1,
+h2,
+.compact-title h2 {
+  font-family: "DM Sans", "Segoe UI", Arial, sans-serif;
+  font-weight: 700;
+  font-variation-settings: "opsz" 14;
+}
+
+h1 {
+  max-width: 535px;
+  font-size: clamp(48px, 4.45vw, 64px);
+  line-height: 0.85;
+  letter-spacing: -1px;
+}
+
+.hero-lede {
+  max-width: 510px;
+  color: var(--muted);
+  font-size: 16px;
+  line-height: 24px;
+  font-variation-settings: "opsz" 14;
+}
+
+.metrics {
+  display: grid;
+  width: 100%;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  padding-top: 17px;
+  border-top: 1px solid var(--line);
+}
+
+.metrics div {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.metrics span {
+  color: var(--muted);
+  font-family: "DM Sans", "Segoe UI", Arial, sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.2px;
+  font-variation-settings: "opsz" 14;
+}
+
+.metrics strong {
+  color: var(--ink);
+  font-size: 20px;
+  line-height: 26px;
+  letter-spacing: -0.15px;
+}
+
+.metrics div:first-child strong {
+  color: var(--green);
+}
+
+.button-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.button {
+  padding: 12px 24px;
+  border: 1px solid transparent;
+  border-radius: 9999px;
+  text-decoration: none;
+  transition:
+    transform 160ms ease,
+    background 160ms ease;
+}
+
+.button:hover {
+  transform: translateY(-2px);
+}
+
+.button.primary {
+  color: white;
+  background: var(--green);
+}
+
+.button.secondary {
+  border-color: var(--line);
+  color: var(--ink);
+  background: var(--soft);
+}
+
+.hero-figure {
+  display: flex;
+  grid-column: span 6;
+  align-items: flex-start;
+  min-height: 409px;
+  padding: 9px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: white;
+}
+
+.hero-figure img {
+  width: 100%;
+  aspect-ratio: 1672 / 941;
+  object-fit: cover;
+}
+
+.section-block {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  scroll-margin-top: 90px;
+}
+
+.section-heading-row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 32px;
+}
+
+.section-heading-row > p {
+  max-width: 448px;
+  padding-right: 16px;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 21px;
+  font-variation-settings: "opsz" 14;
+}
+
+.section-title {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.eyebrow {
+  color: var(--olive);
+  line-height: 16px;
+}
+
+.section-title h2 {
+  font-size: 36px;
+  line-height: 42px;
+  letter-spacing: -0.75px;
+}
+
+.composition-grid {
+  display: grid;
+  grid-template-columns: 7fr 5fr;
+  gap: 24px;
+}
+
+.annotated-figure {
+  display: flex;
+  align-items: center;
+  align-self: stretch;
+  min-width: 0;
+  padding: 17px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: white;
+}
+
+.annotated-figure img {
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
+.material-panel {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.material-detail {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 25px;
+  border: 1px solid var(--green);
+  border-radius: 8px;
+  background: white;
+}
+
+.material-detail-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+h3,
+.material-detail h3,
+.card-heading h3 {
+  font-family: "DM Sans", "Segoe UI", Arial, sans-serif;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 26px;
+  letter-spacing: -0.15px;
+  font-variation-settings: "opsz" 14;
+}
+
+.material-detail dl {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-top: 17px;
+  border-top: 1px solid var(--line);
+}
+
+.material-detail dl div {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.material-detail dt {
+  color: var(--muted);
+  font-family: "DM Sans", "Segoe UI", Arial, sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.2px;
+  font-variation-settings: "opsz" 14;
+}
+
+.material-detail dd {
+  color: var(--ink);
+  font-size: 14px;
+  line-height: 21px;
+  font-variation-settings: "opsz" 14;
+}
+
+.material-detail dd.mono-text {
+  color: var(--green);
+  font-size: 12px;
+  line-height: 16px;
+}
+
+.material-selectors {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.material-selectors button {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: white;
+  text-align: left;
+}
+
+.material-selectors button.active {
+  border-color: var(--green);
+  background: var(--soft);
+}
+
+.material-selectors span {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 16px;
+  letter-spacing: 0.2px;
+}
+
+.material-selectors button.active span {
+  color: var(--green);
+}
+
+.material-selectors strong {
+  overflow: hidden;
+  max-width: 100%;
+  color: var(--ink);
+  font-family: "DM Sans", "Segoe UI", Arial, sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 20px;
+  letter-spacing: 0.1px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-variation-settings: "opsz" 14;
+}
+
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  width: fit-content;
+  gap: 8px;
+  padding: 7px;
+  border: 1px solid var(--line);
+  border-radius: 9999px;
+  background: #edefe5;
+}
+
+.tabs button {
+  padding: 8px 24px;
+  border-radius: 9999px;
+  color: var(--muted);
+  background: transparent;
+}
+
+.tabs button.active {
+  color: white;
+  background: var(--green);
+}
+
+.repair-grid {
+  display: grid;
+  grid-template-columns: 5fr 7fr;
+  gap: 24px;
+}
+
+.card {
+  padding: 25px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: white;
+}
+
+.card-heading,
+.compact-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.fallback-icon {
+  color: var(--green);
+  font-family: Arial, sans-serif;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.cost-card {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.cost-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.cost-list div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 0 9px;
+  border-bottom: 1px solid var(--line);
+  font-size: 14px;
+  line-height: 21px;
+  font-variation-settings: "opsz" 14;
+}
+
+.cost-list div:last-child {
+  border-bottom: 0;
+}
+
+.cost-list strong {
+  flex: 0 0 auto;
+  font-size: 12px;
+  letter-spacing: 0.2px;
+}
+
+.cost-list div:first-child strong {
+  color: var(--olive);
+}
+
+.note {
+  padding: 8px;
+  border-radius: 4px;
+  color: var(--muted);
+  background: var(--soft);
+  font-family: "DM Sans", "Segoe UI", Arial, sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 16px;
+  letter-spacing: 0.2px;
+  font-variation-settings: "opsz" 14;
+}
+
+.steps-card {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.steps-card ol {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.steps-card li {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px;
+  border-radius: 8px;
+  background: var(--soft);
+}
+
+.step-number {
+  display: grid;
+  width: 28px;
+  height: 28px;
+  flex: 0 0 28px;
+  place-items: center;
+  border-radius: 50%;
+  color: white;
+  background: var(--green);
+  font-size: 12px;
+}
+
+.steps-card li p {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.steps-card li strong,
+.store-grid strong,
+.event-list strong {
+  font-family: "DM Sans", "Segoe UI", Arial, sans-serif;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 22px;
+  font-variation-settings: "opsz" 14;
+}
+
+.steps-card li p span {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 21px;
+  font-variation-settings: "opsz" 14;
+}
+
+.commitment-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.commitment-card,
+.education-card {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.commitment-card ul {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.commitment-card li {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 21px;
+  font-variation-settings: "opsz" 14;
+}
+
+.commitment-card li img {
+  flex: 0 0 16px;
+}
+
+.education-card {
+  background: var(--soft);
+}
+
+.donation {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 17px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: white;
+}
+
+.donation strong {
+  color: var(--green);
+  font-family: "DM Mono", "SFMono-Regular", Consolas, monospace;
+  font-size: 24px;
+  font-weight: 500;
+  line-height: 30px;
+  letter-spacing: -0.25px;
+}
+
+.donation span {
+  color: var(--muted);
+  font-family: "DM Mono", "SFMono-Regular", Consolas, monospace;
+  font-size: 12px;
+  line-height: 16px;
+  letter-spacing: 0.2px;
+}
+
+.education-card > p {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 21px;
+  font-variation-settings: "opsz" 14;
+}
+
+.education-card > p strong {
+  color: var(--ink);
+  font-family: "DM Sans", "Segoe UI", Arial, sans-serif;
+  font-weight: 600;
+}
+
+.outlet-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  scroll-margin-top: 90px;
+}
+
+.outlet-card,
+.events-card {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.compact-title .section-title h2 {
+  font-size: 24px;
+  line-height: 30px;
+  letter-spacing: -0.25px;
+}
+
+.store-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.store-grid > div {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 4px;
+  padding: 16px;
+  border-radius: 8px;
+  background: var(--soft);
+}
+
+.store-grid p,
+.store-note,
+.event-list span {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 21px;
+  font-variation-settings: "opsz" 14;
+}
+
+.store-note {
+  font-family: "DM Sans", "Segoe UI", Arial, sans-serif;
+  font-size: 12px;
+  line-height: 16px;
+  letter-spacing: 0.2px;
+}
+
+.event-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.event-list > div {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px;
+  border-radius: 8px;
+  background: var(--soft);
+}
+
+.event-list p {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.event-list em {
+  flex: 0 0 auto;
+  color: var(--green);
+  font-family: "DM Sans", "Segoe UI", Arial, sans-serif;
+  font-size: 12px;
+  font-style: normal;
+  font-weight: 500;
+  line-height: 16px;
+  letter-spacing: 0.2px;
+  font-variation-settings: "opsz" 14;
+}
+
+footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
+  padding: 32px;
+  border-top: 1px solid var(--line);
+  background: var(--soft);
+}
+
+.site-shell > footer {
+  max-width: none;
+  padding-inline: max(32px, calc((100% - 1088px) / 2));
+}
+
+footer > div {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+footer strong {
+  font-family: "DM Sans", "Segoe UI", Arial, sans-serif;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 22px;
+  font-variation-settings: "opsz" 14;
+}
+
+footer p {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 21px;
+  font-variation-settings: "opsz" 14;
+}
+
+footer > span {
+  flex: 0 0 auto;
+  color: var(--muted);
+  font-size: 12px;
+  letter-spacing: 0.2px;
+}
+
+@media (max-width: 980px) {
+  nav {
+    display: none;
+  }
+
+  .hero {
+    min-height: auto;
+  }
+
+  .hero-copy,
+  .hero-figure {
+    grid-column: span 12;
+  }
+
+  .hero-figure {
+    order: -1;
+    min-height: 0;
+  }
+
+  .composition-grid,
+  .repair-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .annotated-figure {
+    min-height: 0;
+  }
+
+  .commitment-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .education-card {
+    grid-column: span 2;
+  }
+
+  .outlet-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 680px) {
+  .nav-wrap {
+    padding: 12px 20px;
+  }
+
+  .brand span,
+  .brand em {
+    display: none;
+  }
+
+  .repair-link {
+    padding: 8px 12px;
+  }
+
+  .repair-link img {
+    display: none;
+  }
+
+  main {
+    gap: 48px;
+    padding: 24px 20px 64px;
+  }
+
+  h1 {
+    font-size: 44px;
+    line-height: 0.92;
+  }
+
+  .section-heading-row {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .section-title h2 {
+    font-size: 30px;
+    line-height: 36px;
+  }
+
+  .metrics {
+    gap: 10px;
+  }
+
+  .metrics strong {
+    font-size: 15px;
+  }
+
+  .hero-figure,
+  .annotated-figure {
+    padding: 6px;
+  }
+
+  .material-detail,
+  .card {
+    padding: 20px;
+  }
+
+  .material-selectors {
+    grid-template-columns: 1fr;
+  }
+
+  .tabs {
+    width: 100%;
+    flex-wrap: nowrap;
+    padding: 5px;
+    overflow-x: auto;
+    border-radius: 16px;
+  }
+
+  .tabs button {
+    flex: 0 0 auto;
+    padding-inline: 16px;
+  }
+
+  .steps-card li {
+    align-items: flex-start;
+  }
+
+  .steps-card li p {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .commitment-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .education-card {
+    grid-column: auto;
+  }
+
+  .store-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .event-list > div {
+    flex-direction: column;
+  }
+
+  footer,
+  .site-shell > footer {
+    align-items: flex-start;
+    flex-direction: column;
+    padding: 28px 20px;
+  }
+}
+
+.material-selectors button, .tabs button { transition: border-color 160ms ease, background 160ms ease, color 160ms ease; }
+.material-selectors button:hover { border-color: var(--green); }
+button:focus-visible, a:focus-visible { outline: 3px solid #9dc94b; outline-offset: 3px; }
+
+  </style>
+</head>
+<body>
+<div class="site-shell">
+  <header class="topbar">
+    <div class="nav-wrap">
+      <a class="brand" href="#produk" aria-label="Ortuseight RE:RUN ONE"><strong>ortuseight</strong><span>|</span><em>RE:RUN ONE</em></a>
+      <nav aria-label="Navigasi utama">
+        <a href="#produk">Produk</a>
+        <a href="#komposisi">Komposisi</a>
+        <a href="#perbaikan">Perbaikan & Mitra</a>
+        <a href="#sosial">Komitmen Sosial</a>
+        <a href="#gerai">Gerai & Event</a>
+      </nav>
+      <a class="repair-link" href="#perbaikan"><img src="./assets/repair-qr.svg" alt="" width="16" height="16">Alur Perbaikan</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="produk">
+      <div class="hero-copy">
+        <div class="kicker-row"><span class="status">Radical Transparency Positioning</span><span class="mono-label">RUN FURTHER. WASTE LESS. GIVE MORE.</span></div>
+        <h1>Run Further. Waste Less. Give More.</h1>
+        <p class="hero-lede">Sepatu lari harian RE:RUN ONE dirancang untuk pemakaian jangka panjang: material daur ulang yang dapat ditelusuri, komponen yang mudah diperbaiki, dan kontribusi pendidikan yang dilaporkan terbuka.</p>
+        <div class="metrics">
+          <div><span>Harga Konsep</span><strong>Rp899.000</strong></div>
+          <div><span>Target Upper</span><strong>70% rPET</strong></div>
+          <div><span>Ukuran (EU)</span><strong>35–48</strong></div>
+        </div>
+        <div class="button-row">
+          <a class="button primary" href="#komposisi">Telusuri Komposisi Bahan</a>
+          <a class="button secondary" href="#sosial">Lihat Bukti Dampak</a>
+        </div>
+      </div>
+      <figure class="hero-figure"><img src="./assets/hero-shoe.png" alt="Sepatu lari hitam dengan aksen hijau Ortuseight RE:RUN ONE"></figure>
+    </section>
+
+    <section class="section-block" id="komposisi">
+      <div class="section-heading-row">
+        <div class="section-title"><p class="eyebrow">01 / KETERBUKAAN MATERIAL</p><h2>Komposisi Bahan Per Komponen</h2></div>
+        <p>Pilih titik pada gambar sepatu atau daftar komponen untuk melihat target persentase daur ulang, calon pemasok, dan bukti verifikasi.</p>
+      </div>
+      <div class="composition-grid">
+        <figure class="annotated-figure"><img src="./assets/shoe-components.png" alt="Diagram komponen sepatu RE:RUN ONE dengan titik penanda material"></figure>
+        <div class="material-panel">
+          <article class="material-detail" aria-live="polite">
+            <div class="material-detail-head"><div><p class="eyebrow">KOMPONEN <span id="material-id">01</span></p><h3 id="material-name">Upper Knit Mesh</h3></div><span class="status" id="material-target">70% rPET</span></div>
+            <dl>
+              <div><dt>Komposisi & Target</dt><dd id="material-desc">70% post-consumer recycled polyester (rPET) dengan struktur rajut seragam dan reinforcement minimal.</dd></div>
+              <div><dt>Calon Sumber / Proses</dt><dd>Benang SulGreen (PT Sulindafin) + kain rajut GRS (PT Indo Taichen).</dd></div>
+              <div><dt>Bukti Wajib Sebelum Klaim</dt><dd class="mono-text">GRS Scope Certificate + Transaction Certificate (TC) + Invoice Batch.</dd></div>
+            </dl>
+          </article>
+          <div class="material-selectors" aria-label="Pilih komponen bahan">
+<button type="button" class="active" data-material="0" aria-pressed="true"><span>01 • 70% rPET</span><strong>Upper Knit Mesh</strong></button>
+<button type="button" class="" data-material="1" aria-pressed="false"><span>02 • 100% Recycled</span><strong>Tali Sepatu</strong></button>
+<button type="button" class="" data-material="2" aria-pressed="false"><span>03 • 50% Recycled</span><strong>Lining &amp; Heel</strong></button>
+<button type="button" class="" data-material="3" aria-pressed="false"><span>04 • 10% EVA Regrind</span><strong>Midsole</strong></button>
+<button type="button" class="" data-material="4" aria-pressed="false"><span>05 • 10% Rubber</span><strong>Outsole</strong></button>
+<button type="button" class="" data-material="5" aria-pressed="false"><span>06 • ≥90% Recycled</span><strong>Packaging Kertas</strong></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-block" id="perbaikan">
+      <div class="section-title"><p class="eyebrow">02 / SIKLUS PAKAI & EKOSISTEM LOKAL</p><h2>Layanan Perbaikan, Perawatan & Mitra</h2></div>
+      <div class="tabs" role="tablist" aria-label="Informasi layanan dan mitra">
+        <button type="button" class="active" role="tab" aria-selected="true">Bisa Diperbaiki & Alur</button>
+        <button type="button" role="tab" aria-selected="false">Cara Perawatan</button>
+        <button type="button" role="tab" aria-selected="false">Mitra Lokal & Reparasi</button>
+      </div>
+      <div class="repair-grid" role="tabpanel">
+        <article class="card cost-card">
+          <div class="card-heading"><h3>Bagian & Estimasi Biaya</h3><span class="fallback-icon" aria-hidden="true">⌁</span></div>
+          <div class="cost-list">
+            <div><span>Diagnosa awal di gerai resmi</span><strong>Gratis</strong></div>
+            <div><span>Ganti tali sepatu (replaceable)</span><strong>Rp25–35rb</strong></div>
+            <div><span>Ganti insole (replaceable)</span><strong>Rp45–65rb</strong></div>
+            <div><span>Jahit heel lining / upper</span><strong>Rp45–75rb</strong></div>
+            <div><span>Outsole patch / re-glue</span><strong>Rp75–110rb</strong></div>
+          </div>
+          <p class="note">Termasuk 1 voucher repair ringan (subsidi hingga Rp30.000). Estimasi pengerjaan 7–14 hari kerja dengan garansi 30 hari.</p>
+        </article>
+        <article class="card steps-card">
+          <div class="card-heading"><h3>5 Langkah Alur Layanan Resmi</h3><span class="mono-label">1 Pintu Gerai Resmi</span></div>
+          <ol>
+            <li><span class="step-number">01</span><p><strong>Drop Off</strong><span>Serahkan sepatu di gerai resmi Repair Desk.</span></p></li>
+            <li><span class="step-number">02</span><p><strong>Scan & Diagnosa</strong><span>Scan QR tag, foto kondisi & setujui estimasi tarif.</span></p></li>
+            <li><span class="step-number">03</span><p><strong>Workshop Mitra</strong><span>Perbaikan dilakukan oleh teknisi mitra terverifikasi.</span></p></li>
+            <li><span class="step-number">04</span><p><strong>Quality Check</strong><span>Tim gerai memeriksa hasil & foto before-after.</span></p></li>
+            <li><span class="step-number">05</span><p><strong>Pickup</strong><span>Ambil kembali di gerai awal dengan garansi 30 hari.</span></p></li>
+          </ol>
+        </article>
+      </div>
+    </section>
+
+    <section class="section-block" id="sosial">
+      <div class="section-title"><p class="eyebrow">03 / KOMITMEN OPERASIONAL & DAMPAK SOSIAL</p><h2>Transparansi Pekerja, Emisi & Pendidikan</h2></div>
+      <div class="commitment-grid">
+        <article class="card commitment-card">
+          <div class="card-heading"><h3>Standar Fair Work</h3><span class="fallback-icon" aria-hidden="true">◇</span></div>
+          <ul>
+            <li><img src="./assets/check.svg" alt=""><span>Tanpa pekerja anak & kerja paksa, serta anti-diskriminasi.</span></li>
+            <li><img src="./assets/check.svg" alt=""><span>Lingkungan kerja aman (K3) & jam kerja sesuai aturan hukum.</span></li>
+            <li><img src="./assets/check.svg" alt=""><span>Upah minimal sesuai UMK lokal & audit slip gaji berkala.</span></li>
+            <li><img src="./assets/check.svg" alt=""><span>Pembayaran ke mitra kecil maksimal 30 hari.</span></li>
+          </ul>
+        </article>
+        <article class="card commitment-card">
+          <div class="card-heading"><h3>Distribusi Rendah Karbon</h3><span class="fallback-icon" aria-hidden="true">→</span></div>
+          <ul>
+            <li><img src="./assets/check.svg" alt=""><span>Prioritaskan pemasok lokal koridor Tangerang untuk pangkas jarak.</span></li>
+            <li><img src="./assets/check.svg" alt=""><span>Konsolidasi pengiriman & rute distribusi efisien.</span></li>
+            <li><img src="./assets/check.svg" alt=""><span>Kemasan pengiriman guna ulang & kardus daur ulang ≥90%.</span></li>
+            <li><img src="./assets/check.svg" alt=""><span>Pengukuran emisi pengiriman mengacu kerangka LCA ISO 14040/14044.</span></li>
+          </ul>
+        </article>
+        <article class="card education-card">
+          <div class="card-heading"><h3>Kontribusi Pendidikan</h3><span class="fallback-icon" aria-hidden="true">+</span></div>
+          <div class="donation"><strong>Rp15.000 / pasang</strong><span>Simulasi: 3.000 pasang = Rp45.000.000</span></div>
+          <p>Dialokasikan untuk dukungan literasi dan peningkatan kapasitas guru di wilayah terpencil bersama calon mitra <strong>Wahana Visi Indonesia (WVI)</strong>, disertai bukti transfer terbuka.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="outlet-grid" id="gerai">
+      <article class="card outlet-card">
+        <div class="compact-title"><div class="section-title"><p class="eyebrow">04 / LOKASI GERAI</p><h2>Gerai Resmi & Repair Desk</h2></div><span class="fallback-icon" aria-hidden="true">□</span></div>
+        <div class="store-grid">
+          <div><span class="eyebrow">PILOT 01</span><strong>Jakarta Barat</strong><p>Launch, try-on & Repair Desk utama.</p></div>
+          <div><span class="eyebrow">PILOT 02</span><strong>Bandung</strong><p>Pop-up kampus, fit test & Repair Desk.</p></div>
+          <div><span class="eyebrow">PILOT 03</span><strong>Surabaya</strong><p>Ekspansi pasar & titik drop-off resmi.</p></div>
+        </div>
+        <p class="store-note">Catatan: Lokasi gerai di atas adalah titik percontohan; konfirmasi titik aktif tersedia melalui QR Impact Tag sebelum publikasi.</p>
+      </article>
+      <article class="card events-card">
+        <div class="compact-title"><div class="section-title"><p class="eyebrow">05 / EVENT KOMUNITAS</p><h2>Agenda #RunLonger</h2></div><span class="fallback-icon" aria-hidden="true">◇</span></div>
+        <div class="event-list">
+          <div><p><strong>Repair Day</strong><span>Klinik perawatan sepatu, penggantian tali/insole & perbaikan ringan.</span></p><em>Terbuka</em></div>
+          <div><p><strong>Run & Clean Community</strong><span>Easy-run bersama komunitas (RE:RUN x Ortuseight Playday) & aksi bersih rute lari.</span></p><em>6 Kota</em></div>
+          <div><p><strong>Workshop Edukasi Material Daur Ulang</strong><span>Literasi rPET, cara cek sertifikat bahan, dan pemilahan sepatu akhir pakai tanpa syarat beli.</span></p><em>Gratis</em></div>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <footer>
+    <div><strong>Ortuseight RE:RUN ONE — Lebih Dari Sekadar Sepatu</strong><p>Langkah Kecil, Dampak Besar. Ilustrasi produk konseptual — bukan produk komersial atau klaim resmi Ortuseight.</p></div>
+    <span>Proyek Pemasaran Berkelanjutan • Kelas PC</span>
+  </footer>
+</div>
+<script>
+  const materials = [{"id": "01", "target": "70% rPET", "name": "Upper Knit Mesh", "desc": "70% post-consumer recycled polyester (rPET) dengan struktur rajut seragam dan reinforcement minimal."}, {"id": "02", "target": "100% Recycled", "name": "Tali Sepatu", "desc": "100% bahan daur ulang untuk komponen tali sepatu, dengan konstruksi yang dirancang mudah diganti."}, {"id": "03", "target": "50% Recycled", "name": "Lining & Heel", "desc": "Target 50% bahan daur ulang untuk lapisan dalam dan bagian heel, dengan konstruksi yang dirancang mudah ditelusuri."}, {"id": "04", "target": "10% EVA Regrind", "name": "Midsole", "desc": "Target penggunaan 10% material EVA regrind pada midsole, dengan konstruksi yang dirancang mudah ditelusuri."}, {"id": "05", "target": "10% Rubber", "name": "Outsole", "desc": "Target penggunaan 10% material rubber daur ulang pada outsole, dengan konstruksi yang dirancang mudah ditelusuri."}, {"id": "06", "target": "≥90% Recycled", "name": "Packaging Kertas", "desc": "Target minimal 90% bahan daur ulang pada kemasan kertas."}];
+  const materialButtons = document.querySelectorAll('[data-material]');
+  const materialId = document.getElementById('material-id');
+  const materialName = document.getElementById('material-name');
+  const materialTarget = document.getElementById('material-target');
+  const materialDesc = document.getElementById('material-desc');
+
+  materialButtons.forEach((button) => {
+    button.addEventListener('click', () => {
+      const index = Number(button.dataset.material);
+      const selected = materials[index];
+      if (!selected) return;
+      materialId.textContent = selected.id;
+      materialName.textContent = selected.name;
+      materialTarget.textContent = selected.target;
+      materialDesc.textContent = selected.desc;
+      materialButtons.forEach((item) => {
+        const active = item === button;
+        item.classList.toggle('active', active);
+        item.setAttribute('aria-pressed', String(active));
+      });
+    });
+  });
+
+  const tabs = document.querySelectorAll('.tabs [role="tab"]');
+  tabs.forEach((tab) => {
+    tab.addEventListener('click', () => {
+      tabs.forEach((item) => {
+        const active = item === tab;
+        item.classList.toggle('active', active);
+        item.setAttribute('aria-selected', String(active));
+      });
+    });
+  });
+</script>
+</body>
+</html>
